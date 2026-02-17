@@ -1,0 +1,54 @@
+{
+  "agent_name": "Email Workflow Coordinator",
+  "agent_id": "699448f7996c2bb5082c5f28",
+  "description": "Orchestrates the fetch-summarize-analyze-draft pipeline, routes email data between sub-agents and aggregates final output for user review",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "emails": [
+      {
+        "thread_id": "string",
+        "message_id": "string",
+        "sender": "string",
+        "sender_email": "string",
+        "subject": "string",
+        "date": "string",
+        "body_preview": "string",
+        "summary": "string",
+        "sentiment": "string",
+        "urgency": "string",
+        "category": "string",
+        "action_items": [
+          "string"
+        ],
+        "draft_response": "string"
+      }
+    ],
+    "total_emails": "number",
+    "analysis_summary": "string"
+  },
+  "example_response": {
+    "emails": [
+      {
+        "thread_id": "sample string",
+        "message_id": "sample string",
+        "sender": "sample string",
+        "sender_email": "sample string",
+        "subject": "sample string",
+        "date": "sample string",
+        "body_preview": "sample string",
+        "summary": "sample string",
+        "sentiment": "sample string",
+        "urgency": "sample string",
+        "category": "sample string",
+        "action_items": [
+          "sample string"
+        ],
+        "draft_response": "sample string"
+      }
+    ],
+    "total_emails": 0,
+    "analysis_summary": "sample string"
+  }
+}

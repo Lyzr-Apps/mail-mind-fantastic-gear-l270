@@ -1,0 +1,60 @@
+{
+  "agents": {
+    "email_workflow_coordinator": {
+      "agent_id": "699448f7996c2bb5082c5f28",
+      "name": "Email Workflow Coordinator",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "699448c60c6f10d89cc2445d",
+        "699448db19137886b25e844c",
+        "699448db25596ff71ec1c14f"
+      ]
+    },
+    "email_fetch_agent": {
+      "agent_id": "699448c60c6f10d89cc2445d",
+      "name": "Email Fetch Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["GMAIL_FETCH_EMAILS"]
+    },
+    "email_analyzer_agent": {
+      "agent_id": "699448db19137886b25e844c",
+      "name": "Email Analyzer Agent",
+      "type": "sub-agent",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5"
+    },
+    "response_drafter_agent": {
+      "agent_id": "699448db25596ff71ec1c14f",
+      "name": "Response Drafter Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-5.2"
+    },
+    "email_send_agent": {
+      "agent_id": "699448f88f71641e5fd8e61f",
+      "name": "Email Send Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["GMAIL_REPLY_TO_THREAD"]
+    }
+  },
+  "ui_facing_agents": {
+    "analyze_inbox": {
+      "agent_id": "699448f7996c2bb5082c5f28",
+      "name": "Email Workflow Coordinator",
+      "trigger": "Analyze Inbox button on Dashboard",
+      "response_schema": "response_schemas/email_workflow_coordinator_response.json"
+    },
+    "approve_and_send": {
+      "agent_id": "699448f88f71641e5fd8e61f",
+      "name": "Email Send Agent",
+      "trigger": "Approve & Send button on Review Screen",
+      "response_schema": "response_schemas/email_send_agent_response.json"
+    }
+  }
+}

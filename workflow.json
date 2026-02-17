@@ -1,0 +1,108 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Query",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Email Workflow Coordinator",
+      "nodeCategory": "agent",
+      "agent_id": "699448f7996c2bb5082c5f28",
+      "agent_type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "description": "Orchestrates the fetch-summarize-analyze-draft pipeline, routes email data between sub-agents and aggregates final output for user review",
+      "tools": [],
+      "managed_agents": [
+        {
+          "id": "699448c60c6f10d89cc2445d",
+          "name": "Email Fetch Agent"
+        },
+        {
+          "id": "699448db19137886b25e844c",
+          "name": "Email Analyzer Agent"
+        },
+        {
+          "id": "699448db25596ff71ec1c14f",
+          "name": "Response Drafter Agent"
+        }
+      ]
+    },
+    {
+      "id": "fetch_agent",
+      "type": "Agent",
+      "label": "Email Fetch Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699448c60c6f10d89cc2445d",
+      "agent_type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "description": "Retrieves emails from Gmail inbox using search queries and filters, returns raw email data including thread IDs, subjects, senders, and bodies",
+      "tools": ["GMAIL_FETCH_EMAILS"]
+    },
+    {
+      "id": "analyzer_agent",
+      "type": "Agent",
+      "label": "Email Analyzer Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699448db19137886b25e844c",
+      "agent_type": "sub-agent",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.4,
+      "top_p": 1,
+      "description": "Generates concise summaries for each email, identifies sentiment, urgency level, action items, and categorizes emails by priority",
+      "tools": []
+    },
+    {
+      "id": "drafter_agent",
+      "type": "Agent",
+      "label": "Response Drafter Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699448db25596ff71ec1c14f",
+      "agent_type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-5.2",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "description": "Composes contextually appropriate reply drafts for each email based on the analysis, matching tone and addressing key points",
+      "tools": []
+    },
+    {
+      "id": "send_agent",
+      "type": "Agent",
+      "label": "Email Send Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699448f88f71641e5fd8e61f",
+      "agent_type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "description": "Sends user-approved reply drafts as threaded replies via Gmail using the original thread ID",
+      "tools": ["GMAIL_REPLY_TO_THREAD"]
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Final Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "fetch_agent" },
+    { "source": "manager_agent", "target": "analyzer_agent" },
+    { "source": "manager_agent", "target": "drafter_agent" },
+    { "source": "manager_agent", "target": "send_agent" },
+    { "source": "send_agent", "target": "output_node" }
+  ]
+}

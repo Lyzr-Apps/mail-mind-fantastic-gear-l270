@@ -1,0 +1,20 @@
+{
+  "agent_name": "Email Send Agent",
+  "agent_id": "699448f88f71641e5fd8e61f",
+  "description": "Sends user-approved reply drafts as threaded replies via Gmail using the original thread ID",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "thread_id": "string",
+    "message": "string",
+    "sent_at": "string"
+  },
+  "example_response": {
+    "status": "sample string",
+    "thread_id": "sample string",
+    "message": "sample string",
+    "sent_at": "sample string"
+  }
+}
